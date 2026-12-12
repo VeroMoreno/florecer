@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101014" />
+    <meta name="color-scheme" content="dark" />
+    <title>Florecer</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Florecer" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./florecer-180.png" />
+    <link rel="icon" href="./florecer.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- ── Inicio ── -->
+      <section class="pantalla" id="p-inicio" data-pantalla="inicio">
+        <header class="cabecera">
+          <img src="./florecer.svg" alt="" class="logo" width="40" height="40" />
+          <span class="marca">florecer.</span>
+          <button type="button" class="redondo" id="ir-ajustes" aria-label="Ajustes"><i data-ico="ajustes"></i></button>
+        </header>
+
+        <div class="saludo">
+          <p class="semana" id="semana"></p>
+          <h1 id="saludo"><button type="button" id="hola" class="hola" title="Cambiar tu nombre"></button></h1>
+          <p class="frase" id="frase"></p>
+        </div>
+
+        <div class="tarjeta foco">
+          <label class="etiqueta coral" for="foco-texto"><i data-ico="diana"></i>Mi foco de la semana</label>
+          <textarea class="foco-texto" id="foco-texto" rows="1" maxlength="140" enterkeyhint="done"
+            placeholder="Toca para escribir en qué poner tu atención"></textarea>
+          <div class="foco-pie">
+            <span class="pie-tarjeta fase"><span id="fase-num"></span> · <input id="fase-titulo" class="en-linea" maxlength="40"
+              enterkeyhint="done" placeholder="ponle nombre" aria-label="Nombre de la fase de este trimestre" /></span>
+            <button type="button" class="enlace mini" id="sin-foco">Sin foco esta semana</button>
+          </div>
+        </div>
+
+        <div class="titulo-seccion">
+          <h2>Mi bienestar físico</h2>
+          <i data-ico="pulso" class="coral"></i>
+        </div>
+
+        <div class="tarjeta habitos">
+          <div class="entreno">
+            <i data-ico="pesa" class="coral"></i>
+            <div class="entreno-texto">
+              <span class="nombre">Entrenamiento</span>
+              <span class="sub" id="entreno-sub"></span>
+            </div>
+            <span class="contador">
+              <button type="button" class="paso" id="entreno-menos" aria-label="Una sesión menos">−</button>
+              <span class="entreno-num" id="entreno-num" aria-live="polite"></span>
+              <button type="button" class="paso" id="entreno-mas" aria-label="Una sesión más">+</button>
+            </span>
+          </div>
+          <div class="barra" aria-hidden="true"><span id="entreno-barra"></span></div>
+          <p class="entreno-año" id="entreno-año"></p>
+          <ul class="filas" id="habitos"></ul>
+        </div>
+
+        <div class="tarjeta mente" id="mente">
+          <div class="mente-cab">
+            <i data-ico="mente" class="violeta"></i>
+            <span class="mente-texto">
+              <span class="nombre">Bienestar mental <button type="button" class="info" id="hm-info" aria-label="Lo que estoy trabajando"><i data-ico="info"></i></button></span>
+              <span class="sub" id="mente-sub"></span>
+            </span>
+            <span class="mente-num" id="mente-num"></span>
+          </div>
+          <div class="escala10" id="mente-escala" role="group" aria-label="¿Cómo me he sentido mentalmente esta semana? De 0, mente saturada, a 10, mente tranquila"></div>
+          <div class="extremos"><span>Mente saturada</span><span>Mente tranquila</span></div>
+        </div>
+
+        <div class="tarjeta logro" id="logro">
+          <span class="etiqueta menta"><i data-ico="brillo"></i>Mi último logro</span>
+          <p class="logro-texto" id="logro-texto"></p>
+          <span class="pie-tarjeta" id="logro-semana"></span>
+        </div>
+
+        <button type="button" class="revision" id="revision">
+          <span class="revision-titulo">Completar mi revisión semanal</span>
+          <span class="revision-sub">Un momento para ti · 3 minutos aprox.</span>
+        </button>
+      </section>
+
+      <!-- ── El resto de pestañas, en las próximas fases ── -->
+      <section class="pantalla pronto" data-pantalla="roadmap" hidden>
+        <h1>Roadmap</h1><p>Tus fases del año y el histórico de semanas llegan muy pronto.</p>
+      </section>
+      <section class="pantalla pronto" data-pantalla="evolucion" hidden>
+        <h1>Evolución</h1><p>Tu año de un vistazo y tus gráficos llegan muy pronto.</p>
+      </section>
+      <section class="pantalla pronto" data-pantalla="logros" hidden>
+        <h1>Logros</h1><p>Tu diario de logros llega muy pronto.</p>
+      </section>
+    </main>
+
+    <nav class="pestanas" aria-label="Secciones">
+      <button type="button" data-ir="inicio" aria-current="page"><i data-ico="inicio"></i>Inicio</button>
+      <button type="button" data-ir="roadmap"><i data-ico="roadmap"></i>Roadmap</button>
+      <button type="button" data-ir="evolucion"><i data-ico="evolucion"></i>Evolución</button>
+      <button type="button" data-ir="logros"><i data-ico="logros"></i>Logros</button>
+    </nav>
+
+
+    <!-- Ventana: las cinco áreas mentales (recordatorio, no se valoran) -->
+    <dialog class="ventana" id="ventana-areas" aria-labelledby="va-titulo">
+      <form method="dialog">
+        <div class="hoja-cab"><h2 id="va-titulo">Lo que estoy trabajando</h2><button class="redondo" value="cerrar" aria-label="Cerrar"><i data-ico="cerrar"></i></button></div>
+        <p class="pista">Escribe las áreas que quieres tener presentes. Son un recordatorio: no se puntúan.</p>
+        <ol class="areas" id="va-areas"></ol>
+      </form>
+    </dialog>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite" hidden>
+      <span id="aviso-texto"></span>
+      <button type="button" id="deshacer">Deshacer</button>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
