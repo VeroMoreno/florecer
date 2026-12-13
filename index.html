@@ -16,12 +16,12 @@
   </head>
   <body>
     <main class="app">
-      <!-- ── Inicio ── -->
-      <section class="pantalla" id="p-inicio" data-pantalla="inicio">
+      <!-- ══ Inicio ══ -->
+      <section class="pantalla" data-pantalla="inicio">
         <header class="cabecera">
           <img src="./florecer.svg" alt="" class="logo" width="40" height="40" />
           <span class="marca">florecer.</span>
-          <button type="button" class="redondo" id="ir-ajustes" aria-label="Ajustes"><i data-ico="ajustes"></i></button>
+          <a href="#/ajustes" class="redondo" aria-label="Ajustes"><i data-ico="ajustes"></i></a>
         </header>
 
         <div class="saludo">
@@ -30,14 +30,19 @@
           <p class="frase" id="frase"></p>
         </div>
 
+        <div class="recordatorio" id="cerrar-pasada" hidden>
+          <a id="cerrar-pasada-ir" href="#/">¿Quieres cerrar la semana pasada? <span>Tienes tiempo.</span></a>
+          <button type="button" class="redondo pequeno" id="cerrar-pasada-quitar" aria-label="Quitar este aviso"><i data-ico="cerrar"></i></button>
+        </div>
+
         <div class="tarjeta foco">
           <label class="etiqueta coral" for="foco-texto"><i data-ico="diana"></i>Mi foco de la semana</label>
           <textarea class="foco-texto" id="foco-texto" rows="1" maxlength="140" enterkeyhint="done"
             placeholder="Toca para escribir en qué poner tu atención"></textarea>
+          <div class="foco-acciones" id="foco-acciones"></div>
           <div class="foco-pie">
             <span class="pie-tarjeta fase"><span id="fase-num"></span> · <input id="fase-titulo" class="en-linea" maxlength="40"
               enterkeyhint="done" placeholder="ponle nombre" aria-label="Nombre de la fase de este trimestre" /></span>
-            <button type="button" class="enlace mini" id="sin-foco">Sin foco esta semana</button>
           </div>
         </div>
 
@@ -45,76 +50,230 @@
           <h2>Mi bienestar físico</h2>
           <i data-ico="pulso" class="coral"></i>
         </div>
+        <div class="tarjeta habitos" id="inicio-habitos"></div>
 
-        <div class="tarjeta habitos">
-          <div class="entreno">
-            <i data-ico="pesa" class="coral"></i>
-            <div class="entreno-texto">
-              <span class="nombre">Entrenamiento</span>
-              <span class="sub" id="entreno-sub"></span>
-            </div>
-            <span class="contador">
-              <button type="button" class="paso" id="entreno-menos" aria-label="Una sesión menos">−</button>
-              <span class="entreno-num" id="entreno-num" aria-live="polite"></span>
-              <button type="button" class="paso" id="entreno-mas" aria-label="Una sesión más">+</button>
-            </span>
-          </div>
-          <div class="barra" aria-hidden="true"><span id="entreno-barra"></span></div>
-          <p class="entreno-año" id="entreno-año"></p>
-          <ul class="filas" id="habitos"></ul>
-        </div>
+        <details class="tarjeta salud" id="inicio-salud" hidden>
+          <summary><i data-ico="cruz" class="coral"></i><span class="nombre">Mis cuidados de salud</span><span class="sub" id="inicio-salud-resumen"></span><i data-ico="chevron" class="chev"></i></summary>
+          <div id="inicio-salud-lista"></div>
+        </details>
 
-        <div class="tarjeta mente" id="mente">
-          <div class="mente-cab">
-            <i data-ico="mente" class="violeta"></i>
-            <span class="mente-texto">
-              <span class="nombre">Bienestar mental <button type="button" class="info" id="hm-info" aria-label="Lo que estoy trabajando"><i data-ico="info"></i></button></span>
-              <span class="sub" id="mente-sub"></span>
-            </span>
-            <span class="mente-num" id="mente-num"></span>
-          </div>
-          <div class="escala10" id="mente-escala" role="group" aria-label="¿Cómo me he sentido mentalmente esta semana? De 0, mente saturada, a 10, mente tranquila"></div>
-          <div class="extremos"><span>Mente saturada</span><span>Mente tranquila</span></div>
-        </div>
+        <div class="tarjeta mente" id="inicio-mente"></div>
 
-        <div class="tarjeta logro" id="logro">
+        <div class="tarjeta logro">
           <span class="etiqueta menta"><i data-ico="brillo"></i>Mi último logro</span>
           <p class="logro-texto" id="logro-texto"></p>
           <span class="pie-tarjeta" id="logro-semana"></span>
         </div>
 
-        <button type="button" class="revision" id="revision">
-          <span class="revision-titulo">Completar mi revisión semanal</span>
-          <span class="revision-sub">Un momento para ti · 3 minutos aprox.</span>
-        </button>
+        <a class="revision" id="revision" href="#/">
+          <span class="revision-titulo" id="revision-titulo">Completar mi revisión semanal</span>
+          <span class="revision-sub" id="revision-sub">Un momento para ti · 3 minutos aprox.</span>
+        </a>
       </section>
 
-      <!-- ── El resto de pestañas, en las próximas fases ── -->
-      <section class="pantalla pronto" data-pantalla="roadmap" hidden>
-        <h1>Roadmap</h1><p>Tus fases del año y el histórico de semanas llegan muy pronto.</p>
+      <!-- ══ Revisión semanal (de esta semana o de cualquier otra) ══ -->
+      <section class="pantalla" data-pantalla="revision" hidden>
+        <header class="cabecera-sub">
+          <button type="button" class="volver" data-volver><i data-ico="atras"></i>Volver</button>
+        </header>
+        <div class="saludo">
+          <p class="semana" id="rv-semana"></p>
+          <h1>Mi revisión</h1>
+          <p class="frase" id="rv-estado"></p>
+        </div>
+
+        <div class="tarjeta">
+          <h2 class="pregunta-grande">¿Cómo ha sido mi semana?</h2>
+          <div id="rv-tipo"></div>
+          <p class="mensaje-suave" id="rv-supervivencia" hidden>Esta semana necesitabas adaptar tus prioridades. Adaptarte también es avanzar.</p>
+        </div>
+
+        <div class="tarjeta protagonista orgullo">
+          <label class="etiqueta menta" for="rv-orgullo"><i data-ico="brillo"></i>Lo más importante</label>
+          <h2 class="pregunta-grande"><label for="rv-orgullo">¿De qué me siento orgullosa esta semana?</label></h2>
+          <textarea id="rv-orgullo" rows="2" maxlength="400" placeholder="Algo pequeño también cuenta"></textarea>
+        </div>
+
+        <div id="rv-opcional-boton" hidden>
+          <button type="button" class="secundario" id="rv-mostrar-todo">Valorar también hábitos y mente (opcional)</button>
+        </div>
+
+        <div id="rv-opcional">
+          <div class="titulo-seccion"><h2>Mi bienestar físico</h2><i data-ico="pulso" class="coral"></i></div>
+          <div class="tarjeta habitos" id="rv-habitos"></div>
+          <div class="tarjeta mente" id="rv-mente"></div>
+          <div class="tarjeta salud-rv" id="rv-salud" hidden><span class="etiqueta coral"><i data-ico="cruz"></i>Mis cuidados de salud</span><div id="rv-salud-lista"></div></div>
+          <div class="tarjeta" id="rv-cuerpo" hidden></div>
+        </div>
+
+        <div class="tarjeta">
+          <span class="etiqueta coral"><i data-ico="diana"></i>Mi foco de esta semana</span>
+          <p class="foco-leido" id="rv-foco"></p>
+          <div id="rv-foco-acciones"></div>
+        </div>
+
+        <div class="tarjeta protagonista mejorar">
+          <label class="etiqueta coral" for="rv-mejorar"><i data-ico="flecha"></i>Mi siguiente pequeño paso</label>
+          <h2 class="pregunta-grande"><label for="rv-mejorar">¿Qué única cosa quiero mejorar la próxima semana?</label></h2>
+          <textarea id="rv-mejorar" rows="2" maxlength="140" placeholder="Será tu foco de la próxima semana"></textarea>
+        </div>
+
+        <button type="button" class="revision" id="rv-completar"></button>
+        <p class="nota-pie">Todo se guarda solo mientras escribes. Puedes dejarla a medias y volver cuando quieras.</p>
       </section>
-      <section class="pantalla pronto" data-pantalla="evolucion" hidden>
-        <h1>Evolución</h1><p>Tu año de un vistazo y tus gráficos llegan muy pronto.</p>
+
+      <!-- ══ Roadmap ══ -->
+      <section class="pantalla" data-pantalla="roadmap" hidden>
+        <div class="cabecera-pestana">
+          <h1>Roadmap</h1>
+          <div class="selector-año" id="rm-año"></div>
+        </div>
+        <p class="frase">Una dirección clara, a tu ritmo. Toca los textos para escribirlos.</p>
+        <div class="fases" id="rm-fases"></div>
+        <div class="titulo-seccion"><h2>Mis semanas</h2></div>
+        <ul class="historico" id="rm-semanas"></ul>
       </section>
-      <section class="pantalla pronto" data-pantalla="logros" hidden>
-        <h1>Logros</h1><p>Tu diario de logros llega muy pronto.</p>
+
+      <!-- ══ Evolución ══ -->
+      <section class="pantalla" data-pantalla="evolucion" hidden>
+        <div class="cabecera-pestana">
+          <h1>Evolución</h1>
+          <div class="selector-año" id="ev-año"></div>
+        </div>
+        <div class="resumen" id="ev-resumen"></div>
+
+        <div class="titulo-seccion"><h2>Mi año de un vistazo</h2></div>
+        <div class="tarjeta">
+          <div class="cuadricula" id="ev-cuadricula"></div>
+          <div class="leyenda">
+            <span><i class="cel revisada"></i>Revisada</span>
+            <span><i class="cel supervivencia"></i>Supervivencia</span>
+            <span><i class="cel actual"></i>Esta semana</span>
+            <span><i class="cel sin"></i>Sin revisión</span>
+            <span><i class="cel futura"></i>Por llegar</span>
+          </div>
+        </div>
+
+        <div class="titulo-seccion"><h2>Cómo voy</h2></div>
+        <div class="tarjeta">
+          <div class="chips desplazable" id="ev-elegir"></div>
+          <div class="grafico" id="ev-grafico"></div>
+          <p class="nota-grafico" id="ev-nota"></p>
+        </div>
+
+        <div class="titulo-seccion"><h2>Mi cuerpo</h2></div>
+        <div class="tarjeta cuerpo" id="ev-cuerpo"></div>
+        <div class="tarjeta" id="ev-comparar"></div>
+      </section>
+
+      <!-- ══ Logros ══ -->
+      <section class="pantalla" data-pantalla="logros" hidden>
+        <div class="cabecera-pestana">
+          <h1>Mis logros</h1>
+          <div class="selector-año" id="lg-año"></div>
+        </div>
+        <p class="frase" id="lg-frase"></p>
+        <div class="tarjeta nuevo-logro">
+          <label class="etiqueta menta" for="lg-nuevo"><i data-ico="brillo"></i>Añadir un logro</label>
+          <textarea id="lg-nuevo" rows="1" maxlength="400" enterkeyhint="done" placeholder="Algo de lo que te sientes orgullosa"></textarea>
+        </div>
+        <div id="lg-lista"></div>
+      </section>
+
+      <!-- ══ Ajustes ══ -->
+      <section class="pantalla" data-pantalla="ajustes" hidden>
+        <header class="cabecera-sub">
+          <button type="button" class="volver" data-volver><i data-ico="atras"></i>Volver</button>
+        </header>
+        <h1 class="titulo-sub">Ajustes</h1>
+
+        <div class="tarjeta ajustes-bloque">
+          <label class="etiqueta" for="aj-nombre">Mi nombre</label>
+          <input id="aj-nombre" class="campo" maxlength="24" enterkeyhint="done" placeholder="Tu nombre" autocomplete="given-name" />
+        </div>
+
+        <div class="tarjeta ajustes-bloque">
+          <span class="etiqueta">Mi revisión semanal</span>
+          <div class="fila-ajuste">
+            <label for="aj-dia">Día</label>
+            <select id="aj-dia" class="campo pequeno"></select>
+            <label for="aj-hora">Hora</label>
+            <input id="aj-hora" type="time" class="campo pequeno" />
+          </div>
+          <p class="sub">Florecer es una web instalada y el iPhone no le deja programar avisos. Para que te llegue el aviso, añádelo a tu calendario: es un evento semanal con alarma que abre Florecer. Para quitarlo, bórralo en Calendario.</p>
+          <button type="button" class="secundario" id="aj-calendario">Añadir el aviso a mi calendario</button>
+        </div>
+
+        <div class="tarjeta ajustes-bloque">
+          <span class="etiqueta">Lo que registro</span>
+          <div class="fila-ajuste">
+            <span class="nombre crece">Objetivo de entrenamientos</span>
+            <span class="contador" id="aj-objetivo"></span>
+          </div>
+          <ul class="interruptores" id="aj-habitos"></ul>
+          <p class="sub">Desactivar un hábito no borra lo que ya registraste. Puedes reactivarlo cuando quieras.</p>
+        </div>
+
+        <div class="tarjeta ajustes-bloque">
+          <span class="etiqueta">Mis cuidados de salud</span>
+          <p class="sub">Los tratamientos y cuidados que acuerdes con tus profesionales sanitarios. Florecer no recomienda nada: solo te ayuda a recordarlos. No cuentan para ninguna estadística.</p>
+          <ul class="tratamientos" id="aj-tratamientos"></ul>
+          <div class="nuevo-tratamiento">
+            <input id="aj-trat-nombre" class="campo" maxlength="40" placeholder="Nombre del cuidado" />
+            <input id="aj-trat-pauta" class="campo" maxlength="80" placeholder="Pauta (opcional)" />
+            <button type="button" class="secundario" id="aj-trat-anadir">Añadir</button>
+          </div>
+        </div>
+
+        <div class="tarjeta ajustes-bloque">
+          <span class="etiqueta">Mi dirección</span>
+          <a class="enlace-fila" href="#/roadmap">Mis fases del año<i data-ico="chevron" class="chev girado"></i></a>
+          <button type="button" class="enlace-fila" id="aj-areas">Lo que estoy trabajando (áreas mentales)<i data-ico="chevron" class="chev girado"></i></button>
+        </div>
+
+        <div class="tarjeta ajustes-bloque">
+          <span class="etiqueta">Mis datos</span>
+          <p class="sub">Todo vive solo en este iPhone. Guarda una copia de vez en cuando, sobre todo antes de cambiar de móvil.</p>
+          <ul class="interruptores">
+            <li><label><span class="nombre crece">Incluir mis fotos</span><input type="checkbox" class="interruptor" id="aj-incluir-fotos" /></label></li>
+            <li><label><span class="nombre crece">Incluir mis cuidados de salud</span><input type="checkbox" class="interruptor" id="aj-incluir-salud" /></label></li>
+          </ul>
+          <p class="sub">Si incluyes fotos o salud, guarda la copia en un sitio privado (por ejemplo, Archivos del iPhone), nunca en un chat ni en una carpeta compartida.</p>
+          <button type="button" class="secundario" id="aj-copia">Guardar una copia</button>
+          <label class="secundario boton-fichero">Recuperar una copia<input type="file" id="aj-recuperar" accept="application/json,.json" hidden /></label>
+          <div class="confirmar" id="aj-confirmar" hidden>
+            <p id="aj-confirmar-texto"></p>
+            <div class="fila-botones">
+              <button type="button" class="principal" id="aj-confirmar-si">Sí, recuperarla</button>
+              <button type="button" class="secundario" id="aj-confirmar-no">Cancelar</button>
+            </div>
+          </div>
+        </div>
+        <p class="nota-pie">Florecer · Crecer a mi ritmo</p>
       </section>
     </main>
 
     <nav class="pestanas" aria-label="Secciones">
-      <button type="button" data-ir="inicio" aria-current="page"><i data-ico="inicio"></i>Inicio</button>
-      <button type="button" data-ir="roadmap"><i data-ico="roadmap"></i>Roadmap</button>
-      <button type="button" data-ir="evolucion"><i data-ico="evolucion"></i>Evolución</button>
-      <button type="button" data-ir="logros"><i data-ico="logros"></i>Logros</button>
+      <a href="#/" data-ir="inicio"><i data-ico="inicio"></i>Inicio</a>
+      <a href="#/roadmap" data-ir="roadmap"><i data-ico="roadmap"></i>Roadmap</a>
+      <a href="#/evolucion" data-ir="evolucion"><i data-ico="evolucion"></i>Evolución</a>
+      <a href="#/logros" data-ir="logros"><i data-ico="logros"></i>Logros</a>
     </nav>
 
-
-    <!-- Ventana: las cinco áreas mentales (recordatorio, no se valoran) -->
+    <!-- Ventana: las áreas mentales (recordatorio, no se valoran) -->
     <dialog class="ventana" id="ventana-areas" aria-labelledby="va-titulo">
       <form method="dialog">
         <div class="hoja-cab"><h2 id="va-titulo">Lo que estoy trabajando</h2><button class="redondo" value="cerrar" aria-label="Cerrar"><i data-ico="cerrar"></i></button></div>
         <p class="pista">Escribe las áreas que quieres tener presentes. Son un recordatorio: no se puntúan.</p>
         <ol class="areas" id="va-areas"></ol>
+      </form>
+    </dialog>
+
+    <!-- Ventana: comparar dos fotos -->
+    <dialog class="ventana ancha" id="ventana-comparar" aria-labelledby="vc-titulo">
+      <form method="dialog">
+        <div class="hoja-cab"><h2 id="vc-titulo">Comparar</h2><button class="redondo" value="cerrar" aria-label="Cerrar"><i data-ico="cerrar"></i></button></div>
+        <div class="comparacion" id="vc-fotos"></div>
       </form>
     </dialog>
 

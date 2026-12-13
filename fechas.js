@@ -51,7 +51,7 @@ export function trimestre(s) {
   return Math.floor(s.jueves.getMonth() / 3);
 }
 
-const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
+export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
   'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** «25–31 de enero» o «29 de diciembre – 4 de enero». */
@@ -60,3 +60,50 @@ export function rango(s) {
   if (a.getMonth() === b.getMonth()) return `${a.getDate()}–${b.getDate()} de ${MESES[b.getMonth()]}`;
   return `${a.getDate()} de ${MESES[a.getMonth()]} – ${b.getDate()} de ${MESES[b.getMonth()]}`;
 }
+
+export function semanaSiguiente(s) {
+  return semanaDe(new Date(s.lunes.getFullYear(), s.lunes.getMonth(), s.lunes.getDate() + 7));
+}
+
+/** Todas las semanas de un año, de la 1 a la 52 o 53. */
+export function semanasDe(año) {
+  return Array.from({ length: semanasDelAño(año) }, (_, i) => semanaDeClave(claveSemana(año, i + 1)));
+}
+
+/** El mes de la semana («2027-01»), según su jueves. */
+export function mesDe(s) {
+  return `${s.jueves.getFullYear()}-${String(s.jueves.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/** ¿Es la última semana de su mes? Ahí la revisión pregunta por la confianza corporal. */
+export function esUltimaDelMes(s) {
+  return mesDe(semanaSiguiente(s)) !== mesDe(s);
+}
+
+export function mesDeFecha(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+/** «enero de 2027», o «enero» si se pide corto. */
+export function nombreMes(clave, conAño = true) {
+  const [a, m] = clave.split('-').map(Number);
+  return conAño ? `${MESES[m - 1]} de ${a}` : MESES[m - 1];
+}
+
+export function mesVecino(clave, salto) {
+  const [a, m] = clave.split('-').map(Number);
+  return mesDeFecha(new Date(a, m - 1 + salto, 1));
+}
+
+/** «AAAA-MM-DD» en hora local. */
+export function fechaISO(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/** «12 de enero» (o «12 de enero de 2026» si es de otro año). */
+export function fechaLarga(iso, añoActual) {
+  const [a, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return a === añoActual ? `${d} de ${MESES[m - 1]}` : `${d} de ${MESES[m - 1]} de ${a}`;
+}
+
+export const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
