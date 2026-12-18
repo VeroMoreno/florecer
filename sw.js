@@ -1,6 +1,6 @@
 // La app es estática y sus datos viven en IndexedDB: funciona sin conexión.
 // Si añades ficheros, ponlos en FICHEROS y sube CACHE.
-const CACHE = 'florecer-v8';
+const CACHE = 'florecer-v10';
 const FICHEROS = ['./', './index.html', './styles.css', './app.js', './estado.js', './datos.js', './fechas.js',
   './comunes.js', './contenido.js', './iconos.js', './inicio.js', './revision.js', './roadmap.js', './evolucion.js',
   './logros.js', './ajustes.js', './copia.js', './florecer.svg', './florecer-180.png', './florecer-192.png',

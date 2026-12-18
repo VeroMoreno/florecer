@@ -108,7 +108,8 @@ function limpiarSemana(d) {
   const entero = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
   if (entero(d.entreno, 0, 99)) r.entreno = d.entreno;
   for (const h of HABITOS) if (entero(d[h.id], 1, 4)) r[h.id] = d[h.id];
-  if (entero(d.mente, 0, 10)) r.mente = d.mente;
+  // Escala del 1 al 10 desde dic 2026 (antes 0-10): un 0 antiguo pasa a 1, el extremo más bajo
+  if (entero(d.mente, 0, 10)) r.mente = Math.max(1, d.mente);
   if (TIPOS_SEMANA.some((t) => t.id === d.tipo)) r.tipo = d.tipo;
   for (const k of ['orgullo', 'mejorar']) if (texto(d[k]) && d[k].trim()) r[k] = d[k];
   if (d.revisada === true) r.revisada = true;
@@ -126,7 +127,7 @@ function limpiarSemana(d) {
 
 function limpiarMes(m) {
   const r = {};
-  if (Number.isInteger(m.confianza) && m.confianza >= 0 && m.confianza <= 10) r.confianza = m.confianza;
+  if (Number.isInteger(m.confianza) && m.confianza >= 0 && m.confianza <= 10) r.confianza = Math.max(1, m.confianza);
   if (m.foto === true) r.foto = true;
   return r;
 }

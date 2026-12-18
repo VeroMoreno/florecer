@@ -1,14 +1,18 @@
 /* Florecer · Coral Noir. Solo modo oscuro; los colores, como acentos. */
 :root {
-  --bg: #101014;
-  --surface: #1D1D25;
-  --surface-2: #262630;
-  --coral: #FF927D;
-  --violeta: #B8A0F6;
-  --menta: #87D8C1;
-  --t1: #F6F5F8;
-  --t2: #A8A8B5;
-  --borde: #33333E;
+  --bg: #0C0B10;
+  --surface: #16151C;
+  --surface-2: #1F1E27;
+  --coral: #FF9A84;
+  --violeta: #B9A4F7;
+  --menta: #8ADBC4;
+  --pistacho: #C8E596;
+  --oro: #F1C87A;
+  --t1: #F4F1EC;
+  --t2: #9D99A6;
+  --borde: #2A2933;
+  --linea: rgba(255, 255, 255, .07);
+  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
   /* Semana de supervivencia: un tono neutro y propio, nunca de error */
   --neutro: #8E86A8;
 
@@ -370,3 +374,224 @@ dialog form { display: flex; flex-direction: column; gap: 16px; }
   .ventana[open] { animation: none; }
   .barra span, .tramos button span, .interruptor, .interruptor::after, details.salud .chev { transition: none; }
 }
+
+/* ══════════ Florecer 2027 (Vero, 18 dic 2026): serif elegante, color con intención, un botón principal ══════════ */
+
+/* Amanecer suave detrás de la cabecera */
+body::before {
+  content: ''; position: fixed; left: -20%; right: -20%; top: -200px; height: 420px; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 55% at 28% 55%, rgba(255, 154, 132, .16), transparent 70%),
+              radial-gradient(45% 55% at 74% 45%, rgba(185, 164, 247, .14), transparent 70%);
+}
+body { background: var(--bg); }
+
+/* Tipografía: títulos, preguntas y cifras en serif */
+.saludo h1, .cabecera-pestana h1, .titulo-sub, .rv-pregunta, .rv-fin-titulo, .cifra, .mente-resumen-num,
+.desliza-numero, .foco-texto, .foco-leido, .logro-texto, .fin-tarjeta p, .titulo-seccion h2 {
+  font-family: var(--serif); font-weight: 500;
+}
+.saludo h1 { font-size: 36px; line-height: 1.08; letter-spacing: -0.01em; }
+.saludo h1 em { display: block; font-style: italic; color: var(--oro); }
+.hola { font: inherit; text-align: left; }
+.cabecera-pestana h1 { font-size: 34px; }
+.titulo-seccion h2 { font-size: 23px; }
+.marca { font-size: 21px; font-weight: 650; }
+.logo { width: 32px; height: 32px; }
+
+/* Tarjetas: neutras y finas; el color va en los datos */
+.tarjeta { background: var(--surface); box-shadow: inset 0 0 0 1px var(--linea); }
+.semana-fila { box-shadow: inset 0 0 0 1px var(--linea); }
+
+/* Foco: lo más importante de la semana, en pistacho */
+.etiqueta.pistacho { color: var(--pistacho); }
+.etiqueta { font-size: 12px; letter-spacing: .12em; font-weight: 600; }
+.tarjeta.foco, .tarjeta.foco-rv {
+  background: linear-gradient(160deg, rgba(200, 229, 150, .15), rgba(200, 229, 150, .04) 65%), var(--surface);
+  box-shadow: inset 0 0 0 1px rgba(200, 229, 150, .3);
+}
+.foco-texto { font-size: 22px; line-height: 1.25; }
+.foco-leido { font-size: 20px; }
+
+/* Cifras grandes */
+.cifra { font-size: 38px; }
+.cifra.coral { color: var(--coral); } .cifra.menta { color: var(--menta); } .cifra.violeta { color: var(--violeta); }
+.entreno-num { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+.logro-texto { font-size: 19px; }
+
+/* Mente en Inicio: solo se ve */
+.mente-resumen { flex-direction: row; align-items: center; gap: 14px; }
+.mente-resumen-texto { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.mente-resumen-num { font-size: 34px; color: var(--violeta); line-height: 1; }
+.mente-resumen-num small { font: 500 15px -apple-system, system-ui, sans-serif; color: var(--t2); }
+
+/* Botón de la revisión: tranquilo casi toda la semana; pistacho sólido cuando toca */
+.revision-zona { display: flex; flex-direction: column; gap: 10px; }
+.revision {
+  background: var(--surface); color: var(--t1); box-shadow: inset 0 0 0 1px var(--linea);
+  flex-direction: row; align-items: center; justify-content: space-between; text-align: left; gap: 12px;
+  padding: 18px 18px 18px 22px; margin: 0; border-radius: 24px;
+}
+.revision-textos { display: flex; flex-direction: column; gap: 2px; }
+.revision-titulo { font-size: 18px; font-weight: 650; }
+.revision-sub { font-size: 14px; color: var(--t2); opacity: 1; }
+.revision-flecha { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--t2); flex: none; }
+.revision.activa { background: var(--pistacho); color: #162012; box-shadow: 0 10px 30px rgba(200, 229, 150, .18); }
+.revision.activa .revision-sub { color: #3b4a2c; }
+.revision.activa .revision-flecha { background: #162012; color: var(--pistacho); }
+.revision-nota { text-align: center; color: var(--t2); font-size: 13px; line-height: 1.45; }
+
+/* Pestañas con iconos */
+.pestanas { background: color-mix(in srgb, var(--bg) 82%, transparent); border-top: 1px solid var(--linea); }
+.pestanas a { font-size: 11px; }
+.pestanas a[aria-current="page"] { color: var(--t1); }
+.pestanas a[aria-current="page"] .ico { color: var(--pistacho); }
+
+/* ── Revisión paso a paso ── */
+.revision-pasos { min-height: 100dvh; gap: 14px; padding-bottom: calc(env(safe-area-inset-bottom) + 24px); }
+body:has(.revision-pasos:not([hidden])) .pestanas { display: none; }
+.rv-cab { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -6px -10px 0; }
+.rv-cab .redondo { margin: 0; }
+.rv-semana { color: var(--t2); font-size: 14px; }
+.rv-progreso { display: flex; gap: 5px; }
+.rv-progreso i { flex: 1; height: 3px; border-radius: 2px; background: var(--borde); transition: background .3s ease; }
+.rv-progreso i.hecho { background: var(--pistacho); }
+.rv-paso { color: var(--t2); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; margin-top: 8px; }
+.rv-panel { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.rv-pregunta { font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 6px; }
+.rv-ayuda { color: var(--t2); font-size: 14px; line-height: 1.45; }
+.rv-texto { font-family: var(--serif); font-size: 19px; min-height: 150px; background: var(--surface); border-color: var(--linea); border-radius: 20px; padding: 16px; }
+.rv-texto:focus { border-color: color-mix(in srgb, var(--oro) 55%, transparent); }
+.rv-botones { display: flex; align-items: center; gap: 10px; margin-top: 10px; position: sticky; bottom: calc(env(safe-area-inset-bottom) + 12px); }
+.rv-saltar { color: var(--t2); font-size: 16px; padding: 14px 10px; min-height: 52px; transition: color .15s ease; }
+.rv-saltar:hover, .rv-saltar:active, .rv-saltar:focus-visible { color: var(--pistacho); }
+.rv-siguiente { flex: 1; min-height: 56px; border-radius: 20px; background: var(--pistacho); color: #162012; font-weight: 650; font-size: 17px; text-align: center; }
+.rv-siguiente:active { opacity: .85; }
+.rv-siguiente.neutro { background: var(--t1); color: #121117; }
+.rv-guardado { text-align: center; color: var(--t2); font-size: 12px; opacity: .8; }
+.rv-panel[data-paso="fin"] ~ .rv-guardado { display: none; }
+/* Tipo de semana: filas con marca dorada */
+.chips.tipos { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.chips.tipos button {
+  min-height: 58px; border-radius: 18px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--linea); color: var(--t1); font-size: 17px; font-weight: 500;
+}
+.chips.tipos button::after { content: ''; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #3a3944; flex: none; }
+.chips.tipos button[aria-pressed="true"] { background: linear-gradient(0deg, rgba(241, 200, 122, .09), rgba(241, 200, 122, .09)), var(--surface); border-color: var(--oro); font-weight: 600; }
+.chips.tipos button[aria-pressed="true"]::after { background: var(--oro); box-shadow: inset 0 0 0 5px #2b2416; }
+.enlace.mini.areas-enlace { display: inline-flex; align-items: center; gap: 6px; color: var(--violeta); text-decoration: none; align-self: center; margin-top: 4px; }
+.areas-enlace .ico { width: 18px; height: 18px; }
+/* Cierre */
+.rv-fin { align-items: stretch; text-align: center; padding-top: 30px; }
+.rv-fin-flor { width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, rgba(200, 229, 150, .22), transparent 70%); }
+.rv-fin-titulo { font-size: 32px; }
+.rv-fin-frase { color: var(--t2); font-size: 15px; line-height: 1.5; margin: 0 8px 8px; }
+#rv-fin-tarjetas { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.fin-tarjeta p { font-size: 18px; line-height: 1.3; }
+.rv-cambiar { align-self: center; margin-top: 8px; }
+
+/* ── Deslizador 1-10 (horizontal en Evolución, vertical en la revisión) ── */
+.deslizador { --c: var(--violeta); position: relative; user-select: none; -webkit-user-select: none; cursor: pointer; outline: none; }
+.deslizador.menta { --c: var(--menta); }
+.deslizador:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: 14px; }
+.desliza-pista { position: relative; }
+.desliza-linea, .desliza-relleno { position: absolute; border-radius: 3px; }
+.desliza-linea { background: var(--borde); }
+.desliza-relleno { background: linear-gradient(var(--dir, 90deg), color-mix(in srgb, var(--c) 45%, transparent), var(--c)); }
+.desliza-ficha {
+  position: absolute; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: var(--c);
+  background: color-mix(in srgb, var(--c) 18%, #16151C); box-shadow: inset 0 0 0 1.5px var(--c), 0 0 20px color-mix(in srgb, var(--c) 40%, transparent);
+  transition: transform .15s ease;
+}
+.desliza-ficha .ico { width: 26px; height: 26px; }
+.deslizador.activo .desliza-ficha { transform: scale(1.12); }
+.deslizador.vacio .desliza-ficha { opacity: .45; box-shadow: inset 0 0 0 1.5px var(--c); }
+.desliza-regla { position: relative; }
+.desliza-marca { position: absolute; display: flex; align-items: center; gap: 4px; }
+.desliza-marca i { background: var(--t2); opacity: .5; }
+.desliza-marca b { font-size: 13px; font-weight: 500; color: var(--t2); font-variant-numeric: tabular-nums; }
+.desliza-marca.activa i { background: var(--c); opacity: 1; }
+.desliza-marca.activa b { color: var(--c); font-weight: 700; font-size: 15px; }
+.extremos .quitar, .desliza-lado .quitar { margin: 0; padding: 0; color: var(--t2); }
+
+/* Horizontal */
+.deslizador.horizontal { touch-action: pan-y; padding: 0 24px; }
+.horizontal .desliza-pista { height: 56px; }
+.horizontal .desliza-linea { left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; }
+.horizontal .desliza-relleno { left: 0; top: 50%; height: 4px; margin-top: -2px; }
+.horizontal .desliza-ficha { top: 50%; margin: -24px 0 0 -24px; }
+.horizontal .desliza-regla { height: 30px; }
+.horizontal .desliza-marca { top: 0; transform: translateX(-50%); flex-direction: column; gap: 3px; }
+.horizontal .desliza-marca i { width: 1px; height: 7px; }
+.horizontal .desliza-marca.activa i { width: 2px; height: 10px; }
+
+/* Vertical: el 10 arriba; se arrastra con el pulgar de arriba abajo */
+.desliza-bloque.vertical { width: 100%; }
+.desliza-cuerpo { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.desliza-lado { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.desliza-numero { font-size: 88px; line-height: 1; color: var(--c, var(--violeta)); font-variant-numeric: tabular-nums; }
+.desliza-numero.menta { color: var(--menta); }
+.desliza-numero small { font: 500 20px -apple-system, system-ui, sans-serif; color: var(--t2); }
+.desliza-numero .vacio { color: var(--t2); opacity: .5; }
+.desliza-columna { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.desliza-extremo { font-size: 12px; color: var(--t2); text-align: center; max-width: 120px; }
+.deslizador.vertical { touch-action: none; display: grid; grid-template-columns: 56px 36px; padding: 24px 0; height: min(52dvh, 400px); }
+.vertical .desliza-pista { height: 100%; }
+.vertical .desliza-linea { top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; }
+.vertical .desliza-relleno { bottom: 0; left: 50%; width: 4px; margin-left: -2px; --dir: 0deg; }
+.vertical .desliza-ficha { left: 50%; margin: 0 0 -24px -24px; }
+.vertical .desliza-regla { height: 100%; }
+.vertical .desliza-marca { left: 0; transform: translateY(50%); }
+.vertical .desliza-marca i { width: 8px; height: 1px; }
+.vertical .desliza-marca.activa i { width: 12px; height: 2px; }
+.desliza-lado .enlace.mini { align-self: center; }
+.enlace.mini.rv-cambiar { align-self: center; }
+.fase-tarjeta.actual { box-shadow: inset 0 0 0 1px rgba(200, 229, 150, .45); }
+.fase-tarjeta.actual .etiqueta { color: var(--pistacho); }
+/* Inicio solo para mirar: los hábitos se ven, se apuntan en la revisión */
+.tramos.solo-ver > span { height: 24px; display: flex; align-items: center; }
+.tramos.solo-ver > span span { display: block; width: 100%; height: 8px; border-radius: 4px; background: var(--borde); }
+.tramos.solo-ver > span.lleno span { background: var(--coral); }
+.salud-resumen { flex-direction: row; align-items: center; gap: 12px; }
+.salud-resumen .nombre { flex: 1; }
+/* Inicio: solo lo que hace falta ver y, abajo, el botón de la revisión */
+.pantalla[data-pantalla="inicio"] { min-height: 100dvh; }
+.pantalla[data-pantalla="inicio"] .revision-zona { margin-top: auto; padding-top: 18px; }
+/* La semana pasada, en Inicio */
+.tarjeta.pasada { gap: 12px; }
+.pasada-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pasada-cab .sub { font-size: 13px; }
+.pasada-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pasada-dato { display: flex; flex-direction: column; gap: 2px; }
+.pasada-dato b { font: 500 26px/1.1 var(--serif); }
+.pasada-dato b.coral { color: var(--coral); } .pasada-dato b.violeta { color: var(--violeta); } .pasada-dato b.menta { color: var(--menta); font-size: 20px; line-height: 1.4; }
+.pasada-dato small { color: var(--t2); font-size: 12px; }
+.pasada-orgullo { font: italic 400 17px/1.4 var(--serif); color: var(--t1); border-top: 1px solid var(--linea); padding-top: 12px; }
+/* Mis objetivos en Inicio: la fase y las áreas mentales */
+.tarjeta.objetivos { gap: 0; padding: 0; overflow: hidden; }
+.objetivo-fase, .objetivo-areas { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; text-align: left; width: 100%; }
+.objetivo-areas { border-top: 1px solid var(--linea); }
+.etiqueta.oro { color: var(--oro); }
+.etiqueta.violeta-t { color: var(--violeta); }
+.obj-fase-titulo { font: 500 20px/1.25 var(--serif); }
+.obj-fase-titulo.vacio { color: var(--t2); font-size: 16px; font-style: italic; }
+.obj-fase-texto { color: var(--t2); font-size: 15px; line-height: 1.4; }
+.obj-areas-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+.area-pastilla { font-size: 14px; padding: 5px 11px; border-radius: 999px; color: var(--t1); background: color-mix(in srgb, var(--violeta) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--violeta) 30%, transparent); }
+/* Barra de botones de la revisión: con fondo, para que no se mezcle con lo que pasa por debajo */
+.rv-botones { margin: 10px -16px 0; padding: 14px 16px 4px; background: linear-gradient(to bottom, transparent, var(--bg) 30%); }
+/* Objetivos escritos en la propia tarjeta */
+.objetivo-fase, .objetivo-areas { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; }
+input.obj-fase-titulo { font: 500 20px/1.25 var(--serif); }
+textarea.obj-fase-texto { color: var(--t2); font-size: 15px; line-height: 1.4; }
+.areas-inline { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; counter-reset: area; }
+.areas-inline li { display: grid; grid-template-columns: 22px 1fr; column-gap: 8px; padding: 8px 0; border-top: 1px solid var(--linea); counter-increment: area; }
+.areas-inline li:first-child { border-top: 0; padding-top: 2px; }
+.areas-inline li::before { content: counter(area); grid-row: span 2; color: var(--violeta); font: 500 18px/1.4 var(--serif); }
+.areas-inline .area-titulo { font-weight: 600; font-size: 16px; }
+.areas-inline .area-texto { color: var(--t2); font-size: 14px; }
+.areas-inline li.vacia::before { opacity: .4; }
+.areas-inline li.vacia .area-texto { display: none; }
+.areas-inline li.vacia:focus-within .area-texto { display: block; }
+/* El deslizador vertical, a la izquierda: se maneja mejor con el pulgar izquierdo (Vero, 18 dic 2026) */
+.desliza-cuerpo { grid-template-columns: auto 1fr; }
+.desliza-cuerpo .desliza-columna { order: -1; }

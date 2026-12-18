@@ -3,7 +3,7 @@
 import { semanasDe, mesDe, mesDeFecha, mesVecino, nombreMes, MESES_CORTOS } from './fechas.js';
 import { HABITOS, ESCALA, leerFoto, guardarFoto, borrarFoto } from './datos.js';
 import { S, $, hoy, semanaHoy, datosDe, cambiar, avisar, ofrecerDeshacer, persistir, repintar } from './estado.js';
-import { el, ico, escala10, entrenosDelAño, selectorAño, primerAño } from './comunes.js';
+import { el, ico, deslizador, entrenosDelAño, selectorAño, primerAño } from './comunes.js';
 
 let año = null;
 let metrica = 'entreno';
@@ -129,7 +129,7 @@ function pintarGrafico() {
   $('#ev-grafico').replaceChildren(svg);
   $('#ev-nota').textContent = !descripcion.length ? 'Aún no hay datos este año. Irán apareciendo poco a poco.'
     : metrica === 'entreno' ? 'Sesiones de cada mes.'
-    : metrica === 'confianza' ? 'Tu valoración de cada mes, del 0 al 10.'
+    : metrica === 'confianza' ? 'Tu valoración de cada mes, del 1 al 10.'
     : 'Media de cada mes, sin contar las semanas sin valorar.';
 }
 
@@ -225,12 +225,14 @@ async function pintarCuerpo() {
       el('label', { class: 'secundario boton-fichero' }, url ? 'Cambiar foto' : 'Añadir foto', entrada),
       url ? el('button', { type: 'button', class: 'secundario', onclick: () => quitarFoto(mes) }, 'Eliminar foto') : null),
     el('h2', { class: 'pregunta-media' }, '¿Cómo me siento con mi cuerpo este mes?'),
-    escala10(datos.confianza ?? null, (n) => cambiar(null, (e) => {
+    deslizador(datos.confianza ?? null, (n) => cambiar(null, (e) => {
       const d = (e.meses[mes] ??= {});
       if (n === null) delete d.confianza;
       else d.confianza = n;
-    }), '¿Cómo me siento con mi cuerpo este mes? De 0, muy incómoda, a 10, muy a gusto'),
-    el('div', { class: 'extremos' }, el('span', {}, 'Muy incómoda'), el('span', {}, 'Muy a gusto')));
+    }), {
+      id: `cuerpo-${mes}`, icono: 'cuidado', color: 'menta', extremos: ['Muy incómoda', 'Muy a gusto'],
+      etiqueta: '¿Cómo me siento con mi cuerpo este mes? Del 1, muy incómoda, al 10, muy a gusto',
+    }));
 
   pintarComparar();
 }

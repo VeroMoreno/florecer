@@ -57,7 +57,7 @@ export function chips(opciones, valor, alElegir, { clase = '', etiqueta } = {}) 
 }
 
 // ── Hábitos físicos de una semana: entrenamiento y las cuatro barras de 4 tramos ──
-export function pintarHabitos(caja, clave, { año } = {}) {
+export function pintarHabitos(caja, clave, { año, soloVer = false } = {}) {
   const d = datosDe(clave);
   const activos = S.estado.ajustes.habitosActivos;
   const filas = [];
@@ -70,15 +70,19 @@ export function pintarHabitos(caja, clave, { año } = {}) {
       ico('pesa', 'coral'),
       el('div', { class: 'entreno-texto' },
         el('span', { class: 'nombre' }, 'Entrenamiento'),
-        el('span', { class: 'sub' }, `Objetivo: ${objetivo} ${objetivo === 1 ? 'sesión' : 'sesiones'}`)),
-      el('span', { class: 'contador' },
+        el('span', { class: 'sub' }, n === null ? `Sin apuntar · objetivo ${objetivo}` : `Objetivo: ${objetivo} ${objetivo === 1 ? 'sesión' : 'sesiones'}`)),
+      soloVer
+        ? el('span', { class: 'contador' }, el('span', { class: `entreno-num${n === null ? ' vacio' : ''}` }, `${n ?? '–'}/${objetivo}`))
+        : el('span', { class: 'contador' },
         el('button', {
-          type: 'button', class: 'paso', disabled: n === null,
-          'aria-label': n === 0 ? 'Dejar sin registrar' : 'Una sesión menos',
+          type: 'button', class: 'paso',
+          'aria-label': n === null ? 'Esta semana, 0 sesiones' : n === 0 ? 'Dejar sin registrar' : 'Una sesión menos',
+          // Sin apuntar → 0 (semana sin entrenar, que también se apunta) → otra vez sin apuntar
           onclick: () => {
             const sem = escribir(clave);
             if (sem.entreno > 0) cambiar(null, () => { sem.entreno -= 1; });
-            else if (sem.entreno === 0) cambiar('Entrenamiento: sin registrar', () => { delete sem.entreno; });
+            else if (sem.entreno === 0) cambiar('Entrenamiento: sin apuntar', () => { delete sem.entreno; });
+            else cambiar(null, () => { sem.entreno = 0; });
           },
         }, '−'),
         el('span', { class: `entreno-num${n === null ? ' vacio' : ''}`, 'aria-live': 'polite' }, `${n ?? '–'}/${objetivo}`),
@@ -102,7 +106,9 @@ export function pintarHabitos(caja, clave, { año } = {}) {
         ico(h.id, 'coral'),
         el('span', { class: 'nombre' }, h.nombre),
         el('span', { class: `valor${v >= 3 ? ' alto' : ''}` }, v ? ESCALA[v - 1] : 'Sin valorar')),
-      el('div', { class: 'tramos', role: 'group', 'aria-label': h.pregunta },
+      soloVer
+        ? el('div', { class: 'tramos solo-ver', 'aria-hidden': 'true' }, ESCALA.map((_, i) => el('span', { class: i < (v ?? 0) ? 'lleno' : '' }, el('span'))))
+        : el('div', { class: 'tramos', role: 'group', 'aria-label': h.pregunta },
         ESCALA.map((texto, i) => el('button', {
           type: 'button',
           class: i < (v ?? 0) ? 'lleno' : '',
@@ -133,30 +139,114 @@ export function escala10(valor, alElegir, etiqueta) {
     }, String(i))));
 }
 
-/** Bienestar mental de una semana. */
-export function pintarMente(caja, clave, { recordarUltima = false } = {}) {
+/**
+ * Deslizador del 1 al 10: un icono que se arrastra por una línea y se para en su número, con una regla al lado.
+ * Vertical (revisión: el 10 arriba) u horizontal (Evolución). Solo guarda al soltar: guardar repinta la tarjeta.
+ * Sin valor, el icono espera en el centro, apagado. «Quitar» vuelve a «sin valorar».
+ */
+export function deslizador(valor, alElegir, {
+  etiqueta, id, icono: nombreIco = 'mente', color = 'violeta', extremos = ['', ''], vertical = false, min = 1, max = 10,
+}) {
+  const pct = (v) => `${((v - min) / (max - min)) * 100}%`;
+  const lado = vertical ? 'bottom' : 'left';
+  const texto = (v) => (v === null ? 'Sin valorar' : `${v} de ${max}`);
+  const ficha = el('span', { class: 'desliza-ficha', 'aria-hidden': 'true', html: icono(nombreIco) });
+  const relleno = el('span', { class: 'desliza-relleno' });
+  const valores = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+  const marcas = valores.map((v) => el('span', { class: 'desliza-marca', style: `${lado}:${pct(v)}` }, el('i'), el('b', {}, String(v))));
+  const pista = el('div', { class: 'desliza-pista' }, el('span', { class: 'desliza-linea' }), relleno, ficha);
+  const caja = el('div', {
+    class: `deslizador ${vertical ? 'vertical' : 'horizontal'} ${color}`, role: 'slider', tabindex: 0, 'data-desliza': id,
+    'aria-label': etiqueta, 'aria-valuemin': min, 'aria-valuemax': max, 'aria-orientation': vertical ? 'vertical' : 'horizontal',
+  }, pista, el('div', { class: 'desliza-regla' }, ...marcas));
+  const numero = vertical ? el('div', { class: `desliza-numero ${color}`, 'aria-hidden': 'true' }) : null;
+
+  let actual = valor;
+  const mostrar = (v) => {
+    caja.classList.toggle('vacio', v === null);
+    ficha.style[lado] = v === null ? '50%' : pct(v);
+    relleno.style[vertical ? 'height' : 'width'] = v === null ? '0' : pct(v);
+    marcas.forEach((m, i) => m.classList.toggle('activa', valores[i] === v));
+    if (numero) numero.replaceChildren(v === null ? el('span', { class: 'vacio' }, '–') : String(v), el('small', {}, ` / ${max}`));
+    if (v === null) caja.removeAttribute('aria-valuenow'); else caja.setAttribute('aria-valuenow', v);
+    caja.setAttribute('aria-valuetext', texto(v));
+  };
+  mostrar(valor);
+
+  const guardar = (v, enfocar) => {
+    if (v === valor) { mostrar(v); return; }
+    alElegir(v);
+    if (enfocar) requestAnimationFrame(() => document.querySelector(`[data-desliza="${id}"]`)?.focus());
+  };
+  const valorEn = (e) => {
+    const r = pista.getBoundingClientRect();
+    const t = vertical ? 1 - (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+    return Math.round(min + Math.min(1, Math.max(0, t)) * (max - min));
+  };
+  let arrastrando = false;
+  caja.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    arrastrando = true;
+    caja.setPointerCapture(e.pointerId);
+    caja.classList.add('activo');
+    actual = valorEn(e);
+    mostrar(actual);
+  });
+  caja.addEventListener('pointermove', (e) => {
+    if (!arrastrando) return;
+    const v = valorEn(e);
+    if (v !== actual) { actual = v; mostrar(v); }
+  });
+  caja.addEventListener('pointerup', () => {
+    if (!arrastrando) return;
+    arrastrando = false;
+    caja.classList.remove('activo');
+    guardar(actual, false);
+  });
+  caja.addEventListener('pointercancel', () => {
+    arrastrando = false;
+    caja.classList.remove('activo');
+    actual = valor;
+    mostrar(valor);
+  });
+  caja.addEventListener('keydown', (e) => {
+    const paso = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    let nuevo;
+    if (paso) nuevo = valor === null ? Math.round((min + max) / 2) : valor + paso;
+    else if (e.key === 'Home') nuevo = min;
+    else if (e.key === 'End') nuevo = max;
+    else return;
+    e.preventDefault();
+    guardar(Math.min(max, Math.max(min, nuevo)), true);
+  });
+
+  const quitar = valor !== null ? el('button', { type: 'button', class: 'enlace mini quitar', onclick: () => alElegir(null) }, 'Quitar') : null;
+  if (vertical) {
+    return el('div', { class: 'desliza-bloque vertical' },
+      el('div', { class: 'desliza-cuerpo' },
+        el('div', { class: 'desliza-lado' }, numero, quitar),
+        el('div', { class: 'desliza-columna' },
+          el('span', { class: 'desliza-extremo' }, extremos[1]), caja, el('span', { class: 'desliza-extremo' }, extremos[0]))));
+  }
+  return el('div', { class: 'desliza-bloque' }, caja,
+    el('div', { class: 'extremos' }, el('span', {}, extremos[0]), quitar, el('span', {}, extremos[1])));
+}
+
+/** Bienestar mental de una semana (en la revisión): deslizador vertical del 1 al 10. */
+export function pintarMente(caja, clave) {
   const d = datosDe(clave);
   const m = Number.isInteger(d.mente) ? d.mente : null;
-  let sub = '¿Cómo me he sentido esta semana?';
-  if (m === null && recordarUltima) {
-    const ultima = Object.keys(S.estado.semanas)
-      .filter((k) => k < clave && Number.isInteger(S.estado.semanas[k].mente)).sort().pop();
-    if (ultima) sub = `Última valoración: ${S.estado.semanas[ultima].mente}/10 · ${nombreSemana(ultima, semanaDeClave(clave).año)}`;
-  }
   caja.replaceChildren(
-    el('div', { class: 'mente-cab' },
-      ico('mente', 'violeta'),
-      el('span', { class: 'mente-texto' },
-        el('span', { class: 'nombre' }, 'Bienestar mental',
-          el('button', { type: 'button', class: 'info', 'aria-label': 'Lo que estoy trabajando', onclick: abrirAreas }, ico('info'))),
-        el('span', { class: 'sub' }, sub)),
-      el('span', { class: 'mente-num' }, m !== null ? `${m}/10` : '')),
-    escala10(m, (v) => cambiar(null, () => {
+    deslizador(m, (v) => cambiar(null, () => {
       const sem = escribir(clave);
       if (v === null) delete sem.mente;
       else sem.mente = v;
-    }), '¿Cómo me he sentido mentalmente esta semana? De 0, mente saturada, a 10, mente tranquila'),
-    el('div', { class: 'extremos' }, el('span', {}, 'Mente saturada'), el('span', {}, 'Mente tranquila')));
+    }), {
+      id: `mente-${caja.id}`, vertical: true,
+      etiqueta: '¿Cómo me he sentido mentalmente esta semana? Del 1, mente saturada, al 10, mente tranquila',
+      extremos: ['Mente saturada', 'Mente tranquila'],
+    }),
+    el('button', { type: 'button', class: 'enlace mini areas-enlace', onclick: abrirAreas }, ico('info'), 'Lo que estoy trabajando'));
 }
 
 // ── Ventana de las áreas mentales: se escriben y se leen en el mismo sitio ──

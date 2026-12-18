@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#101014" />
+    <meta name="theme-color" content="#0C0B10" />
     <meta name="color-scheme" content="dark" />
     <title>Florecer</title>
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -36,90 +36,114 @@
         </div>
 
         <div class="tarjeta foco">
-          <label class="etiqueta coral" for="foco-texto"><i data-ico="diana"></i>Mi foco de la semana</label>
+          <label class="etiqueta pistacho" for="foco-texto"><i data-ico="diana"></i>Mi foco de la semana</label>
           <textarea class="foco-texto" id="foco-texto" rows="1" maxlength="140" enterkeyhint="done"
             placeholder="Toca para escribir en qué poner tu atención"></textarea>
           <div class="foco-acciones" id="foco-acciones"></div>
-          <div class="foco-pie">
-            <span class="pie-tarjeta fase"><span id="fase-num"></span> · <input id="fase-titulo" class="en-linea" maxlength="40"
-              enterkeyhint="done" placeholder="ponle nombre" aria-label="Nombre de la fase de este trimestre" /></span>
+        </div>
+
+        <div class="tarjeta objetivos" id="objetivos">
+          <div class="objetivo-fase">
+            <span class="etiqueta oro" id="obj-fase-etq"></span>
+            <input id="obj-fase-titulo" class="en-linea obj-fase-titulo" maxlength="40" enterkeyhint="done"
+              placeholder="Ponle nombre a esta fase" aria-label="Nombre de la fase de este trimestre" />
+            <textarea id="obj-fase-texto" class="en-linea obj-fase-texto" rows="1" maxlength="400"
+              placeholder="Qué quiero cuidar en estos meses" aria-label="Qué quiero cuidar en esta fase"></textarea>
+          </div>
+          <div class="objetivo-areas">
+            <span class="etiqueta violeta-t">Lo que estoy trabajando</span>
+            <ol class="areas-inline" id="obj-areas-lista"></ol>
           </div>
         </div>
 
-        <div class="titulo-seccion">
-          <h2>Mi bienestar físico</h2>
-          <i data-ico="pulso" class="coral"></i>
-        </div>
-        <div class="tarjeta habitos" id="inicio-habitos"></div>
-
-        <details class="tarjeta salud" id="inicio-salud" hidden>
-          <summary><i data-ico="cruz" class="coral"></i><span class="nombre">Mis cuidados de salud</span><span class="sub" id="inicio-salud-resumen"></span><i data-ico="chevron" class="chev"></i></summary>
-          <div id="inicio-salud-lista"></div>
-        </details>
-
-        <div class="tarjeta mente" id="inicio-mente"></div>
-
-        <div class="tarjeta logro">
-          <span class="etiqueta menta"><i data-ico="brillo"></i>Mi último logro</span>
-          <p class="logro-texto" id="logro-texto"></p>
-          <span class="pie-tarjeta" id="logro-semana"></span>
-        </div>
-
-        <a class="revision" id="revision" href="#/">
-          <span class="revision-titulo" id="revision-titulo">Completar mi revisión semanal</span>
-          <span class="revision-sub" id="revision-sub">Un momento para ti · 3 minutos aprox.</span>
+        <a class="tarjeta pasada" id="pasada" href="#/">
+          <span class="pasada-cab"><span class="etiqueta">La semana pasada</span><span class="sub" id="pasada-nombre"></span></span>
+          <span class="pasada-datos" id="pasada-datos"></span>
+          <span class="pasada-orgullo" id="pasada-orgullo"></span>
         </a>
+
+        <div class="revision-zona">
+          <a class="revision" id="revision" href="#/">
+            <span class="revision-textos">
+              <span class="revision-titulo" id="revision-titulo"></span>
+              <span class="revision-sub" id="revision-sub"></span>
+            </span>
+            <span class="revision-flecha" aria-hidden="true"><i data-ico="flecha"></i></span>
+          </a>
+          <p class="revision-nota" id="revision-nota"></p>
+        </div>
       </section>
 
-      <!-- ══ Revisión semanal (de esta semana o de cualquier otra) ══ -->
-      <section class="pantalla" data-pantalla="revision" hidden>
-        <header class="cabecera-sub">
-          <button type="button" class="volver" data-volver><i data-ico="atras"></i>Volver</button>
+      <!-- ══ Revisión semanal: paso a paso, una pregunta por pantalla ══ -->
+      <section class="pantalla revision-pasos" data-pantalla="revision" hidden>
+        <header class="rv-cab">
+          <button type="button" class="redondo rv-atras" id="rv-atras" aria-label="Paso anterior"><i data-ico="atras"></i></button>
+          <span class="rv-semana" id="rv-semana"></span>
+          <button type="button" class="redondo" data-volver aria-label="Cerrar la revisión"><i data-ico="cerrar"></i></button>
         </header>
-        <div class="saludo">
-          <p class="semana" id="rv-semana"></p>
-          <h1>Mi revisión</h1>
-          <p class="frase" id="rv-estado"></p>
-        </div>
+        <div class="rv-progreso" id="rv-progreso" aria-hidden="true"></div>
+        <p class="rv-paso" id="rv-paso"></p>
 
-        <div class="tarjeta">
-          <h2 class="pregunta-grande">¿Cómo ha sido mi semana?</h2>
+        <div class="rv-panel" data-paso="tipo">
+          <h2 class="rv-pregunta">¿Cómo ha sido esta semana?</h2>
           <div id="rv-tipo"></div>
           <p class="mensaje-suave" id="rv-supervivencia" hidden>Esta semana necesitabas adaptar tus prioridades. Adaptarte también es avanzar.</p>
+          <button type="button" class="enlace mini" id="rv-mostrar-todo" hidden>Valorar también hábitos y mente (opcional)</button>
         </div>
 
-        <div class="tarjeta protagonista orgullo">
-          <label class="etiqueta menta" for="rv-orgullo"><i data-ico="brillo"></i>Lo más importante</label>
-          <h2 class="pregunta-grande"><label for="rv-orgullo">¿De qué me siento orgullosa esta semana?</label></h2>
-          <textarea id="rv-orgullo" rows="2" maxlength="400" placeholder="Algo pequeño también cuenta"></textarea>
-        </div>
-
-        <div id="rv-opcional-boton" hidden>
-          <button type="button" class="secundario" id="rv-mostrar-todo">Valorar también hábitos y mente (opcional)</button>
-        </div>
-
-        <div id="rv-opcional">
-          <div class="titulo-seccion"><h2>Mi bienestar físico</h2><i data-ico="pulso" class="coral"></i></div>
+        <div class="rv-panel" data-paso="habitos">
+          <h2 class="rv-pregunta">¿Cómo he cuidado mi cuerpo?</h2>
+          <p class="rv-ayuda">Marca cómo ha ido cada uno esta semana. Lo que no sepas, déjalo sin valorar.</p>
           <div class="tarjeta habitos" id="rv-habitos"></div>
-          <div class="tarjeta mente" id="rv-mente"></div>
-          <div class="tarjeta salud-rv" id="rv-salud" hidden><span class="etiqueta coral"><i data-ico="cruz"></i>Mis cuidados de salud</span><div id="rv-salud-lista"></div></div>
-          <div class="tarjeta" id="rv-cuerpo" hidden></div>
         </div>
 
-        <div class="tarjeta">
-          <span class="etiqueta coral"><i data-ico="diana"></i>Mi foco de esta semana</span>
-          <p class="foco-leido" id="rv-foco"></p>
-          <div id="rv-foco-acciones"></div>
+        <div class="rv-panel" data-paso="mente">
+          <h2 class="rv-pregunta">¿Cómo me he sentido mentalmente?</h2>
+          <div id="rv-mente"></div>
         </div>
 
-        <div class="tarjeta protagonista mejorar">
-          <label class="etiqueta coral" for="rv-mejorar"><i data-ico="flecha"></i>Mi siguiente pequeño paso</label>
-          <h2 class="pregunta-grande"><label for="rv-mejorar">¿Qué única cosa quiero mejorar la próxima semana?</label></h2>
-          <textarea id="rv-mejorar" rows="2" maxlength="140" placeholder="Será tu foco de la próxima semana"></textarea>
+        <div class="rv-panel" data-paso="salud">
+          <h2 class="rv-pregunta">¿Cómo he llevado mis cuidados?</h2>
+          <div class="tarjeta salud-rv" id="rv-salud-lista"></div>
         </div>
 
-        <button type="button" class="revision" id="rv-completar"></button>
-        <p class="nota-pie">Todo se guarda solo mientras escribes. Puedes dejarla a medias y volver cuando quieras.</p>
+        <div class="rv-panel" data-paso="cuerpo">
+          <h2 class="rv-pregunta" id="rv-cuerpo-pregunta">¿Cómo me siento con mi cuerpo este mes?</h2>
+          <div id="rv-cuerpo"></div>
+        </div>
+
+        <div class="rv-panel" data-paso="orgullo">
+          <h2 class="rv-pregunta"><label for="rv-orgullo">¿De qué me siento orgullosa esta semana?</label></h2>
+          <textarea id="rv-orgullo" class="rv-texto" rows="4" maxlength="400" placeholder="Algo pequeño también cuenta"></textarea>
+          <p class="rv-ayuda">Irá a tus logros.</p>
+        </div>
+
+        <div class="rv-panel" data-paso="mejorar">
+          <h2 class="rv-pregunta" id="rv-mejorar-pregunta"><label for="rv-mejorar">¿Qué única cosa quiero mejorar la próxima semana?</label></h2>
+          <div id="rv-mejorar-bloque">
+            <textarea id="rv-mejorar" class="rv-texto" rows="3" maxlength="140" placeholder="Por ejemplo: beber agua al levantarme"></textarea>
+            <p class="rv-ayuda" id="rv-mejorar-ayuda"></p>
+          </div>
+          <div class="tarjeta foco-rv">
+            <span class="etiqueta pistacho"><i data-ico="diana"></i>Mi foco de esta semana</span>
+            <p class="foco-leido" id="rv-foco"></p>
+            <div id="rv-foco-acciones"></div>
+          </div>
+        </div>
+
+        <div class="rv-panel rv-fin" data-paso="fin">
+          <div class="rv-fin-flor"><img src="./florecer.svg" alt="" width="56" height="56" /></div>
+          <h2 class="rv-fin-titulo">Semana cerrada</h2>
+          <p class="rv-fin-frase" id="rv-fin-frase"></p>
+          <div id="rv-fin-tarjetas"></div>
+          <button type="button" class="enlace mini rv-cambiar" id="rv-cambiar">Cambiar algo de esta revisión</button>
+        </div>
+
+        <div class="rv-botones">
+          <button type="button" class="rv-saltar" id="rv-saltar">Saltar</button>
+          <button type="button" class="rv-siguiente" id="rv-siguiente">Siguiente</button>
+        </div>
+        <p class="rv-guardado">Se guarda sola mientras respondes. Puedes dejarla a medias y volver cuando quieras.</p>
       </section>
 
       <!-- ══ Roadmap ══ -->
